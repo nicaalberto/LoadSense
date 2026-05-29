@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="20dp"
+    android:background="@color/background">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Configure Custom Bundle"
+        android:textStyle="bold"
+        android:textSize="15dp"
+        android:textColor="@color/black"
+        android:layout_marginBottom="14dp" />
+
+    <!-- 1: Data GB -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Data Limit (GB)"
+        android:textSize="12dp"
+        android:textColor="@color/text_primary"
+        android:layout_marginBottom="6dp" />
+
+    <EditText
+        android:id="@+id/custom_data_gb"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:inputType="numberDecimal"
+        android:hint="e.g. 5.0"
+        android:text="5.0"
+        android:textColor="@color/text_primary"
+        android:background="@android:drawable/editbox_background"
+        android:paddingHorizontal="12dp"
+        android:layout_marginBottom="14dp" />
+
+    <!-- 2: Calls Mins -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Voice Calls Duration (Minutes)"
+        android:textSize="12dp"
+        android:textColor="@color/text_primary"
+        android:layout_marginBottom="6dp" />
+
+    <EditText
+        android:id="@+id/custom_calls_min"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:inputType="number"
+        android:hint="e.g. 100"
+        android:text="60"
+        android:textColor="@color/text_primary"
+        android:background="@android:drawable/editbox_background"
+        android:paddingHorizontal="12dp"
+        android:layout_marginBottom="14dp" />
+
+    <!-- 3: SMS count -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="SMS Text Count"
+        android:textSize="12dp"
+        android:textColor="@color/text_primary"
+        android:layout_marginBottom="6dp" />
+
+    <EditText
+        android:id="@+id/custom_sms_count"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:inputType="number"
+        android:hint="e.g. 200"
+        android:text="100"
+        android:textColor="@color/text_primary"
+        android:background="@android:drawable/editbox_background"
+        android:paddingHorizontal="12dp"
+        android:layout_marginBottom="14dp" />
+
+    <!-- 4: Duration spin -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Bundle Duration Period"
+        android:textSize="12dp"
+        android:textColor="@color/text_primary"
+        android:layout_marginBottom="6dp" />
+
+    <Spinner
+        android:id="@+id/custom_duration_spinner"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:background="@android:drawable/btn_dropdown"
+        android:layout_marginBottom="24dp" />
+
+    <!-- Subtotal real calculation -->
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:cardCornerRadius="12dp"
+        app:strokeWidth="1dp"
+        app:strokeColor="@color/divider"
+        app:cardBackgroundColor="#E6ECE6">
+
+        <TextView
+            android:id="@+id/custom_subtotal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Calculated Price: ₱0.00"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="@color/primary"
+            android:gravity="center"
+            android:padding="14dp" />
+    </com.google.android.material.card.MaterialCardView>
+
+</LinearLayout>

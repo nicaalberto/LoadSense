@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    app:cardCornerRadius="16dp"
+    app:strokeWidth="1dp"
+    app:strokeColor="@color/divider"
+    app:cardBackgroundColor="@color/white"
+    android:layout_marginBottom="12dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Top row: Header, Badge, Cost -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="6dp">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_alignParentStart="true"
+                android:layout_toStartOf="@id/p_item_cost">
+
+                <TextView
+                    android:id="@+id/p_item_title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Unli Data 599"
+                    android:textColor="@color/black"
+                    android:textStyle="bold"
+                    android:textSize="14dp" />
+
+                <!-- Badge -->
+                <TextView
+                    android:id="@+id/p_item_badge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="HOT"
+                    android:textSize="8sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/white"
+                    android:background="@android:drawable/toast_frame"
+                    android:backgroundTint="@color/red_cost"
+                    android:paddingHorizontal="6dp"
+                    android:paddingVertical="1dp"
+                    android:layout_marginStart="8dp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/p_item_cost"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="₱599"
+                android:textColor="@color/black"
+                android:textStyle="bold"
+                android:textSize="15dp"
+                android:layout_alignParentEnd="true" />
+        </RelativeLayout>
+
+        <!-- Description text -->
+        <TextView
+            android:id="@+id/p_item_desc"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Unlimited mobile data with no speed limits for all streaming apps."
+            android:textSize="11dp"
+            android:textColor="@color/text_secondary"
+            android:layout_marginBottom="10dp" />
+
+        <!-- Divider -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/divider"
+            android:layout_marginBottom="10dp" />
+
+        <!-- Bottom row: Metadata tags + Subscribe button -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <TextView
+                android:id="@+id/p_item_info"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="📅 30 Days  |  🧭 Unlimited"
+                android:textSize="11dp"
+                android:textColor="@color/text_primary"
+                android:textStyle="bold"
+                android:layout_alignParentStart="true"
+                android:layout_centerVertical="true" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/p_item_sub_btn"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:text="Subscribe"
+                android:textSize="11sp"
+                android:textColor="@color/white"
+                android:backgroundTint="@color/black"
+                app:cornerRadius="6dp"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true" />
+        </RelativeLayout>
+
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

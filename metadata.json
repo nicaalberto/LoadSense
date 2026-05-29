@@ -1,0 +1,6 @@
+{
+  "name": "LoadSense",
+  "description": "Prepaid mobile load balance monitor, analytics, and promo catalog dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

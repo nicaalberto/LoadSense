@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/background">
+
+    <!-- Header Toolbar -->
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="16dp">
+
+        <TextView
+            android:id="@+id/history_btn_back"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="←"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="@color/black"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"
+            android:clickable="true"
+            android:focusable="true"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="History"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="@color/black"
+            android:layout_centerInParent="true" />
+
+        <TextView
+            android:id="@+id/history_btn_export"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="📥"
+            android:textSize="18sp"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:clickable="true"
+            android:focusable="true" />
+    </RelativeLayout>
+
+    <!-- Scrollable Content -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="20dp"
+            android:paddingBottom="40dp">
+
+            <!-- Search Field -->
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                app:boxStrokeColor="@color/primary"
+                app:hintTextColor="@color/primary"
+                app:startIconDrawable="@android:drawable/ic_menu_search"
+                android:hint="Search transactions...">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/history_search_input"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="text"
+                    android:textColor="@color/text_primary" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Filter Categories Row (HorizontalScrollView) -->
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:scrollbars="none"
+                android:layout_marginBottom="20dp">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingVertical="4dp">
+
+                    <!-- All Chip -->
+                    <TextView
+                        android:id="@+id/chip_filter_all"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="All"
+                        android:textColor="@color/white"
+                        android:background="@android:drawable/toast_frame"
+                        android:backgroundTint="@color/black"
+                        android:paddingHorizontal="16dp"
+                        android:paddingVertical="8dp"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        android:layout_marginEnd="8dp"
+                        android:clickable="true"
+                        android:focusable="true" />
+
+                    <!-- Topups Chip -->
+                    <TextView
+                        android:id="@+id/chip_filter_topup"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Load Top-up"
+                        android:textColor="@color/text_primary"
+                        android:background="@android:drawable/toast_frame"
+                        android:backgroundTint="@color/gray_light"
+                        android:paddingHorizontal="16dp"
+                        android:paddingVertical="8dp"
+                        android:textSize="12sp"
+                        android:layout_marginEnd="8dp"
+                        android:clickable="true"
+                        android:focusable="true" />
+
+                    <!-- Promos Chip -->
+                    <TextView
+                        android:id="@+id/chip_filter_promos"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Promos"
+                        android:textColor="@color/text_primary"
+                        android:background="@android:drawable/toast_frame"
+                        android:backgroundTint="@color/gray_light"
+                        android:paddingHorizontal="16dp"
+                        android:paddingVertical="8dp"
+                        android:textSize="12sp"
+                        android:layout_marginEnd="8dp"
+                        android:clickable="true"
+                        android:focusable="true" />
+
+                    <!-- Refunds Chip -->
+                    <TextView
+                        android:id="@+id/chip_filter_refunds"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Refunds"
+                        android:textColor="@color/text_secondary"
+                        android:background="@android:drawable/toast_frame"
+                        android:backgroundTint="@color/gray_light"
+                        android:paddingHorizontal="16dp"
+                        android:paddingVertical="8dp"
+                        android:textSize="12sp"
+                        android:clickable="true"
+                        android:focusable="true" />
+                </LinearLayout>
+            </HorizontalScrollView>
+
+            <!-- Monthly spending simple Capsule Bar Card (Page 4 style) -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="16dp"
+                app:strokeWidth="1dp"
+                app:strokeColor="@color/divider"
+                app:cardBackgroundColor="@color/white"
+                android:layout_marginBottom="24dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Monthly Spending"
+                        android:textStyle="bold"
+                        android:textSize="13sp"
+                        android:textColor="@color/text_primary"
+                        android:layout_marginBottom="14dp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="100dp"
+                        android:orientation="horizontal"
+                        android:gravity="bottom">
+
+                        <!-- Jun -->
+                        <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical" android:gravity="center_horizontal|bottom">
+                            <View android:layout_width="12dp" android:layout_height="65dp" android:background="@color/black" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Jun" android:textSize="9sp" android:textColor="@color/text_secondary" android:layout_marginTop="6dp"/>
+                        </LinearLayout>
+                        <!-- Jul -->
+                        <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical" android:gravity="center_horizontal|bottom">
+                            <View android:layout_width="12dp" android:layout_height="40dp" android:background="@color/black" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Jul" android:textSize="9sp" android:textColor="@color/text_secondary" android:layout_marginTop="6dp"/>
+                        </LinearLayout>
+                        <!-- Aug -->
+                        <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical" android:gravity="center_horizontal|bottom">
+                            <View android:layout_width="12dp" android:layout_height="85dp" android:background="@color/black" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Aug" android:textSize="9sp" android:textColor="@color/text_secondary" android:layout_marginTop="6dp"/>
+                        </LinearLayout>
+                        <!-- Sep -->
+                        <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical" android:gravity="center_horizontal|bottom">
+                            <View android:layout_width="12dp" android:layout_height="30dp" android:background="@color/black" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Sep" android:textSize="9sp" android:textColor="@color/text_secondary" android:layout_marginTop="6dp"/>
+                        </LinearLayout>
+                        <!-- Oct -->
+                        <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical" android:gravity="center_horizontal|bottom">
+                            <View android:layout_width="12dp" android:layout_height="75dp" android:background="@color/black" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Oct" android:textSize="9sp" android:textColor="@color/text_secondary" android:layout_marginTop="6dp"/>
+                        </LinearLayout>
+                        <!-- Nov -->
+                        <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical" android:gravity="center_horizontal|bottom">
+                            <View android:layout_width="12dp" android:layout_height="90dp" android:background="@color/black" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Nov" android:textSize="9sp" android:textColor="@color/text_secondary" android:layout_marginTop="6dp"/>
+                        </LinearLayout>
+
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Dynamic Transactions List -->
+            <LinearLayout
+                android:id="@+id/history_transactions_container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Showing last 6 months of history"
+                android:textSize="11sp"
+                android:textColor="@color/text_secondary"
+                android:layout_gravity="center"
+                android:layout_marginTop="24dp" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
